@@ -12,7 +12,7 @@ export default function About() {
       <PageHeader tag="Who We Are" title="About" accent="Us" current="About Us" />
       <section className="py-24">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
-          <Reveal>
+          <Reveal from="left">
             <span className="section-tag">Our Story</span>
             <h2 className="mt-3 text-3xl font-extrabold [&_span]:text-link">Quality Work Through <span>Dedication</span></h2>
             <div className="mt-4 h-1 w-14 rounded-full bg-linear-to-r from-brand to-mint" />
@@ -25,7 +25,7 @@ export default function About() {
               <Link to="/contact" className="btn btn-outline">Get in Touch</Link>
             </div>
           </Reveal>
-          <Reveal>
+          <Reveal from="right">
             <img src="/assets/images/about_us_corporate_1771262844252.png" alt="NT Infotech Solutions Team Meeting" className="w-full rounded-2xl shadow-2xl" />
           </Reveal>
         </div>

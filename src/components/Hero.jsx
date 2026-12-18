@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ParticleCanvas from './ParticleCanvas.jsx';
 import TypedText from './TypedText.jsx';
+import Parallax from './Parallax.jsx';
 
 const TRUST = [
   { icon: 'fa-shield-halved', label: 'Safe & Secure' },
@@ -30,7 +31,7 @@ function SupportDesk() {
   return (
     <div className="relative">
       <div className="absolute -inset-6 rounded-[2rem] bg-brand/20 blur-3xl" aria-hidden="true" />
-      <div className="relative overflow-hidden rounded-2xl border border-line bg-card/90 shadow-2xl shadow-sky-900/15 backdrop-blur-xl dark:bg-navy-2/80 dark:shadow-black/50">
+      <div className="relative overflow-hidden rounded-2xl border border-line bg-card shadow-2xl shadow-sky-900/15 dark:bg-navy-2 dark:shadow-black/50">
         <div className="flex items-center justify-between border-b border-line px-4 py-3">
           <div className="flex gap-1.5" aria-hidden="true">
             <span className="h-2.5 w-2.5 rounded-full bg-ink/15" />
@@ -80,22 +81,24 @@ function SupportDesk() {
 export default function Hero() {
   return (
     <section id="home" className="relative isolate overflow-hidden bg-linear-to-b from-hero-a to-hero-b pb-28 pt-16 lg:pb-36 lg:pt-24">
-      <div
-        className="absolute inset-0 -z-20 bg-cover bg-center opacity-[0.07] dark:opacity-25"
-        style={{ backgroundImage: "url('/assets/images/home_hero_corporate_1771323977891.png')" }}
-        aria-hidden="true"
-      />
+      <Parallax speed={0.25} className="absolute -inset-y-16 inset-x-0 -z-20" aria-hidden="true">
+        <div
+          className="h-full w-full bg-cover bg-center opacity-[0.07] dark:opacity-25"
+          style={{ backgroundImage: "url('/assets/images/home_hero_corporate_1771323977891.png')" }}
+        />
+      </Parallax>
       <div className="absolute inset-0 -z-10 bg-linear-to-b from-transparent via-bg/40 to-bg/0 dark:from-navy/70 dark:via-navy/85 dark:to-navy" aria-hidden="true" />
       {/* blueprint grid */}
+      <Parallax speed={0.12} className="absolute inset-0 -z-10" aria-hidden="true">
       <div
-        className="absolute inset-0 -z-10 text-ink opacity-[0.06] dark:text-white dark:opacity-[0.07] [mask-image:radial-gradient(ellipse_at_30%_40%,#000,transparent_70%)]"
+        className="h-full w-full text-ink opacity-[0.06] dark:text-white dark:opacity-[0.07] [mask-image:radial-gradient(ellipse_at_30%_40%,#000,transparent_70%)]"
         style={{ backgroundImage: 'linear-gradient(currentColor 1px,transparent 1px),linear-gradient(90deg,currentColor 1px,transparent 1px)', backgroundSize: '48px 48px' }}
-        aria-hidden="true"
       />
+      </Parallax>
       <ParticleCanvas className="-z-10 opacity-50 dark:opacity-100" />
 
       <div className="container-x grid grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
-        <div>
+        <Parallax speed={0.14} fade={800}>
           <div className="inline-flex items-center gap-2.5 rounded-full border border-line bg-card/70 px-4 py-1.5 font-mono text-xs text-muted backdrop-blur dark:bg-white/5 dark:text-white/80">
             <span className="h-2 w-2 rounded-full bg-accent [animation:pulse-ring_1.6s_ease-out_infinite]" />
             Trusted by 2500+ clients across India
@@ -132,9 +135,11 @@ export default function Hero() {
               </li>
             ))}
           </ul>
-        </div>
+        </Parallax>
 
-        <SupportDesk />
+        <Parallax speed={-0.07} tilt={{ x: 5, y: -12 }}>
+          <SupportDesk />
+        </Parallax>
       </div>
     </section>
   );

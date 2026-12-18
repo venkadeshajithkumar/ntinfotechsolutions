@@ -31,9 +31,9 @@ export default function Header() {
     `rounded-full px-3 py-2 text-sm font-semibold transition hover:text-link ${isActive ? 'text-link' : 'text-ink'}`;
 
   return (
-    <header className={`sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-xl transition-shadow ${scrolled ? 'shadow-lg shadow-black/10' : ''}`}>
+    <header className={`sticky top-0 z-50 border-b border-line bg-bg/90 backdrop-blur-md transition-shadow ${scrolled ? 'shadow-lg shadow-black/10' : ''}`}>
       <nav className="container-x flex items-center justify-between py-3">
-        <Link to="/"><img src={LOGO} alt="NT Infotech Solutions" className="h-14 w-14 rounded-full shadow-md ring-1 ring-line" /></Link>
+        <Link to="/"><img src={LOGO} alt="NT Infotech Solutions" className={`rounded-full shadow-md ring-1 ring-line transition-all duration-300 ${scrolled ? 'h-11 w-11' : 'h-14 w-14'}`} /></Link>
         <div
           ref={menuRef}
           className={`${open ? 'flex' : 'hidden'} absolute left-0 right-0 top-full flex-col gap-1 border-b border-line bg-bg p-5 lg:static lg:flex lg:flex-row lg:items-center lg:border-0 lg:bg-transparent lg:p-0`}

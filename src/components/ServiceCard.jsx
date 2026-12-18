@@ -19,7 +19,7 @@ export default function ServiceCard({ s, delay }) {
     ref.current.style.transition = 'all 0.35s cubic-bezier(0.4, 0, 0.2, 1)';
   };
   return (
-    <Reveal delay={delay}>
+    <Reveal from="tilt" delay={delay}>
       <div ref={ref} onMouseMove={onMove} onMouseLeave={onLeave} className="glass-card overflow-hidden [transform-style:preserve-3d]">
         <div className="relative aspect-[16/10] overflow-hidden">
           <img src={s.img} alt={s.alt} className="h-full w-full object-cover" loading="lazy" />

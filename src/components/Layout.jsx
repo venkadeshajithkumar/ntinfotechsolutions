@@ -4,6 +4,7 @@ import TopBar from './TopBar.jsx';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import ScrollTop from './ScrollTop.jsx';
+import ScrollProgress from './ScrollProgress.jsx';
 
 const TITLES = {
   '404': 'Page not found | NT Infotech Solutions',
@@ -27,9 +28,10 @@ export default function Layout() {
   }, [pathname, hash]);
   return (
     <>
+      <ScrollProgress />
       <TopBar />
       <Header />
-      <main><Outlet /></main>
+      <main className="overflow-x-clip"><Outlet /></main>
       <Footer />
       <ScrollTop />
     </>

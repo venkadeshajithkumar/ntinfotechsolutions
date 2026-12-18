@@ -72,3 +72,12 @@ export const STATS = [
   { target: 15, suffix: '+', label: 'Years Experience' },
   { target: 8640, suffix: ' hrs', label: 'Support Time' },
 ];
+
+const logo = (f) => `/assets/images/clients/${f}`;
+
+export const CLIENTS = [
+  { name: 'MRPL', img: logo('mrpl.png') },
+  { name: 'LG Multispeciality Medical Centre', img: logo('lg-hospital.png') },
+  { name: 'Anudip Foundation', img: logo('anudip.png') },
+  { name: 'Periyasamy Industries', img: logo('periyasamy.png') },
+];

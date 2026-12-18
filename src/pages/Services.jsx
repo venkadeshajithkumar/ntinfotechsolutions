@@ -12,7 +12,7 @@ export default function Services() {
           <p className="mx-auto mb-12 max-w-2xl text-center text-muted">We offer a comprehensive suite of IT services designed to empower your business — from infrastructure to custom software.</p>
           <div className="space-y-8">
             {SERVICE_DETAILS.map((s, i) => (
-              <Reveal key={s.id} id={s.id} className="glass-card scroll-mt-28 grid items-center gap-8 p-6 md:grid-cols-2 md:p-8">
+              <Reveal key={s.id} id={s.id} from={i % 2 ? 'right' : 'left'} className="glass-card scroll-mt-28 grid items-center gap-8 p-6 md:grid-cols-2 md:p-8">
                 <div className={i % 2 ? 'md:order-2' : ''}>
                   <img src={s.img} alt={s.alt} className="w-full rounded-xl" loading="lazy" />
                 </div>

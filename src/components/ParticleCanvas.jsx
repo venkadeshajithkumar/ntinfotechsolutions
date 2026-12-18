@@ -8,6 +8,7 @@ export default function ParticleCanvas({ className = '' }) {
     const ctx = canvas.getContext('2d');
     let particles = [];
     let raf;
+    let running = true;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const make = (init) => ({
@@ -22,7 +23,7 @@ export default function ParticleCanvas({ className = '' }) {
     const init = () => {
       canvas.width = canvas.offsetWidth;
       canvas.height = canvas.offsetHeight;
-      particles = Array.from({ length: 80 }, () => make(true));
+      particles = Array.from({ length: 60 }, () => make(true));
     };
     const frame = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -48,12 +49,23 @@ export default function ParticleCanvas({ className = '' }) {
           }
         }
       }
-      if (!reduce) raf = requestAnimationFrame(frame);
+      if (!reduce && running) raf = requestAnimationFrame(frame);
     };
     init();
     frame();
+    // Pause the animation whenever the hero is off screen or the tab is hidden.
+    const sync = (visible) => {
+      const should = visible && !document.hidden;
+      if (should && !running) { running = true; raf = requestAnimationFrame(frame); }
+      else if (!should) { running = false; cancelAnimationFrame(raf); }
+    };
+    let inView = true;
+    const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(inView); });
+    io.observe(canvas);
+    const onVis = () => sync(inView);
+    document.addEventListener('visibilitychange', onVis);
     window.addEventListener('resize', init, { passive: true });
-    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', init); };
+    return () => { running = false; cancelAnimationFrame(raf); io.disconnect(); document.removeEventListener('visibilitychange', onVis); window.removeEventListener('resize', init); };
   }, []);
   return <canvas id="particles-canvas" ref={ref} className={`absolute inset-0 h-full w-full ${className}`} aria-hidden="true" />;
 }
