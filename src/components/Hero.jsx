@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import ParticleCanvas from './ParticleCanvas.jsx';
 import TypedText from './TypedText.jsx';
 import Parallax from './Parallax.jsx';
+import FestiveLights from './FestiveLights.jsx';
+import { festiveActive } from '../festive.js';
 
 const TRUST = [
   { icon: 'fa-shield-halved', label: 'Safe & Secure' },
@@ -96,6 +98,7 @@ export default function Hero() {
       />
       </Parallax>
       <ParticleCanvas className="-z-10 opacity-50 dark:opacity-100" />
+      {festiveActive() && <FestiveLights />}
 
       <div className="container-x grid grid-cols-[minmax(0,1fr)] items-center gap-14 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
         <Parallax speed={0.14} fade={800}>

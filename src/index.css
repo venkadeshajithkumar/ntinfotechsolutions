@@ -93,6 +93,7 @@
 }
 
 @keyframes drift { 0%,100% { transform: translate3d(0,0,0) } 50% { transform: translate3d(0,-14px,0) } }
+@keyframes twinkle { 0%,100% { opacity: 1; filter: brightness(1.15) } 50% { opacity: .6; filter: brightness(.85) } }
 @keyframes blink { 50% { opacity: 0 } }
 @keyframes scan { from { transform: translateX(-100%) } to { transform: translateX(400%) } }
 @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(0,245,212,.55) } 100% { box-shadow: 0 0 0 10px rgba(0,245,212,0) } }

@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { LOGO, NAV } from '../data.js';
 import ThemeToggle from './ThemeToggle.jsx';
+import SantaHat from './SantaHat.jsx';
+import { festiveActive } from '../festive.js';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -32,8 +34,11 @@ export default function Header() {
 
   return (
     <header className={`sticky top-0 z-50 border-b border-line bg-bg/90 backdrop-blur-md transition-shadow ${scrolled ? 'shadow-lg shadow-black/10' : ''}`}>
-      <nav className="container-x flex items-center justify-between py-3">
-        <Link to="/"><img src={LOGO} alt="NT Infotech Solutions" className={`rounded-full shadow-md ring-1 ring-line transition-all duration-300 ${scrolled ? 'h-11 w-11' : 'h-14 w-14'}`} /></Link>
+      <nav className="container-x flex items-center justify-between py-3 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <Link to="/" className="relative block w-fit">
+          <img src={LOGO} alt="NT Infotech Solutions" className={`rounded-full shadow-md ring-1 ring-line transition-all duration-300 ${scrolled ? 'h-11 w-11' : 'h-14 w-14'}`} />
+          {festiveActive() && <SantaHat className={scrolled ? 'scale-90' : ''} />}
+        </Link>
         <div
           ref={menuRef}
           className={`${open ? 'flex' : 'hidden'} absolute left-0 right-0 top-full flex-col gap-1 border-b border-line bg-bg p-5 lg:static lg:flex lg:flex-row lg:items-center lg:border-0 lg:bg-transparent lg:p-0`}
@@ -43,7 +48,7 @@ export default function Header() {
           ))}
           <Link to="/contact" className="btn btn-solid mt-2 lg:ml-2 lg:mt-0" onClick={() => setOpen(false)}>Get a Quote</Link>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 lg:justify-self-end">
           <ThemeToggle />
           <button
             ref={toggleRef}
