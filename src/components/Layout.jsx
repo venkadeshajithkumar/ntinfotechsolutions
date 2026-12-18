@@ -5,6 +5,9 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import ScrollTop from './ScrollTop.jsx';
 import ScrollProgress from './ScrollProgress.jsx';
+import Snow from './Snow.jsx';
+import FestiveBanner from './FestiveBanner.jsx';
+import { festiveActive } from '../festive.js';
 
 const TITLES = {
   '404': 'Page not found | NT Infotech Solutions',
@@ -16,6 +19,7 @@ const TITLES = {
 };
 
 export default function Layout() {
+  const festive = festiveActive();
   const { pathname, hash } = useLocation();
   useEffect(() => {
     document.title = TITLES[pathname] || TITLES['404'];
@@ -29,11 +33,13 @@ export default function Layout() {
   return (
     <>
       <ScrollProgress />
+      {festive && <FestiveBanner />}
       <TopBar />
       <Header />
       <main className="overflow-x-clip"><Outlet /></main>
       <Footer />
       <ScrollTop />
+      {festive && <Snow />}
     </>
   );
 }

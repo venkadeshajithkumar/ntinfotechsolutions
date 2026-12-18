@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { LOGO } from '../data.js';
+import { festiveActive } from '../festive.js';
 
 const linkCls = 'text-white/65 hover:text-mint';
 
@@ -48,7 +49,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 sm:flex-row">
-          <p>&copy; 2026 NT Infotech Solutions. All Rights Reserved.</p>
+          <p>&copy; 2026 NT Infotech Solutions. All Rights Reserved.{festiveActive() && <span className="ml-2 text-mint"><i className="fa-solid fa-snowflake" aria-hidden="true" /> Season's greetings</span>}</p>
           <div className="flex gap-4">
             <a href="#" aria-label="Facebook" className="hover:text-mint"><i className="fa-brands fa-facebook-f" /></a>
             <a href="#" aria-label="LinkedIn" className="hover:text-mint"><i className="fa-brands fa-linkedin-in" /></a>
